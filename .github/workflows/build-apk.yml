@@ -28,6 +28,7 @@ jobs:
 
       - name: Generate app icons from app_icon.png
         run: |
+          pip install --quiet pillow
           python3 - << 'EOF'
           import os
           from PIL import Image
