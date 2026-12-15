@@ -32,11 +32,6 @@ class MainActivity : AppCompatActivity() {
         photoView.setOnClickListener {
             openPhotoPicker()
         }
-
-        // 打开 App 时自动弹出选择照片
-        if (savedInstanceState == null) {
-            openPhotoPicker()
-        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
