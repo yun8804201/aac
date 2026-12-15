@@ -23,8 +23,34 @@ jobs:
       - name: Grant execute permission for gradle wrapper
         run: chmod +x gradlew || true
 
-      - name: Setup Gradle & Build Debug APK
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
+
+      - name: Generate app icons from app_icon.png
+        run: |
+          python3 - << 'EOF'
+          import os
+          from PIL import Image
+
+          src = "app_icon.png"
+          if not os.path.exists(src):
+              raise FileNotFoundError("app_icon.png not found in repository root")
+
+          img = Image.open(src).convert("RGBA")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          for folder, px in sizes.items():
+              out_dir = os.path.join("app/src/main/res", folder)
+              os.makedirs(out_dir, exist_ok=True)
+              resized = img.resize((px, px), Image.Resampling.LANCZOS)
+              resized.save(os.path.join(out_dir, "ic_launcher.png"))
+          print("Generated mipmap icons successfully.")
+          EOF
 
       - name: Assemble APK
         run: gradle assembleDebug
