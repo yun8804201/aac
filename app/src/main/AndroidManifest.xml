@@ -4,7 +4,7 @@
     <application
         android:allowBackup="true"
         android:label="全屏看图"
-        android:theme="@style/Theme.AppCompat.NoActionBar">
+        android:theme="@style/Theme.PickFullscreen">
         <activity
             android:name=".MainActivity"
             android:exported="true"
